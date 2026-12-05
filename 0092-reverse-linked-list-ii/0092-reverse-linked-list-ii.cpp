@@ -34,15 +34,15 @@ public:
         // reverse ll
         ListNode* after = second->next;
 
-ListNode* curr = first;
-ListNode* prev = after;
+        ListNode* curr = first;
+        ListNode* prev = after;
 
-while(curr != after) {
-    ListNode* next = curr->next;
-    curr->next = prev;
-    prev = curr;
-    curr = next;
-}
+        while(curr != after) {
+            ListNode* next = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = next;
+        }
         if(before!=NULL){
             before->next = prev;
         }
