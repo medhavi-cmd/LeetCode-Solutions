@@ -1,39 +1,51 @@
 class Solution {
 public:
+
+    ListNode* reverse(ListNode* head){
+        ListNode* prev = NULL;
+        ListNode* curr = head;
+
+        while(curr != NULL){
+            ListNode* next = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = next;
+        }
+        return prev;
+    }
+
     void reorderList(ListNode* head) {
-        if(head == NULL || head->next == NULL) return;
+        if(head==NULL || head->next== NULL){
+            return;
+        }
 
+        // find middle
         ListNode* slow = head;
-        ListNode* fast = head;
+        ListNode* fast = head->next;
 
-        while(fast->next != NULL && fast->next->next != NULL) {
+        while(fast != NULL && fast->next != NULL){
             slow = slow->next;
             fast = fast->next->next;
         }
-
-        ListNode* curr = slow->next;
+        
+        // split
+        ListNode* second = slow->next;
         slow->next = NULL;
-        ListNode* prev = NULL;
 
-        while(curr != NULL) {
-            ListNode* nextNode = curr->next;
-            curr->next = prev;
-            prev = curr;
-            curr = nextNode;
-        }
+        // reverse second list
+        second = reverse(second);
 
+        // merge alternatively
         ListNode* first = head;
-        ListNode* second = prev;
 
-        while(second != NULL) {
-            ListNode* next1 = first->next;
-            ListNode* next2 = second->next;
-
+        while(second!= NULL){
+            ListNode* temp1 = first->next;
+            ListNode* temp2 = second->next;
             first->next = second;
-            second->next = next1;
-
-            first = next1;
-            second = next2;
+            second->next = temp1;
+            first = temp1;
+            second = temp2;
         }
+       
     }
 };
