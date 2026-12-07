@@ -1,21 +1,22 @@
 class NumArray {
 public:
-    vector <int> prefix;
+vector <int> ans;
     NumArray(vector<int>& nums) {
-        prefix.resize(nums.size());
-        prefix[0] = nums[0];
-        for(int i = 1; i<nums.size(); i++){
-            prefix[i] = prefix[i-1] + nums[i];
+        int n = nums.size();
+        ans.resize(n);
+        ans[0] = nums[0];
+        for(int i = 1; i<n; i++){
+            ans[i] = ans[i-1] + nums[i];
         }
-      }       
+    }       
 
     
     int sumRange(int left, int right) {
-        if (left==0){
-            return prefix[right];
+        if(left==0){
+            return ans[right];
         }
-        int sum = prefix[right] - prefix[left-1];
-        return sum;
+        int sum = ans[right] - ans[left-1];
+        return sum;       
        }
 };
 
