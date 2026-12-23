@@ -3,43 +3,41 @@ public:
     vector<int> searchRange(vector<int>& nums, int target) {
         int n = nums.size();
 
+        int l = 0;
+        int h = n-1;
         int first = -1;
         int last = -1;
-        int low = 0;
-        int high = n - 1;
-        while (low <= high) {
-            int mid = low + (high - low) / 2;
 
-            if (nums[mid] == target) {
+        while(l<=h){
+            int mid = l+(h-l)/2;
+            if(nums[mid]== target){
                 first = mid;
-                high = mid - 1;
+                h = mid-1;
             }
-            else if (nums[mid] < target) {
-                low = mid + 1;
+            else if(nums[mid]>target){
+                h = mid-1;
             }
-            else {
-                high = mid - 1;
+            else{
+                l = mid+1;
             }
         }
 
-        low = 0;
-        high = n - 1;
 
-        while (low <= high) {
-            int mid = low + (high - low) / 2;
-
-            if (nums[mid] == target) {
+        l = 0;
+        h = n-1;
+        while(l<=h){
+            int mid = l+ (h-l)/2;
+            if(nums[mid]==target){
                 last = mid;
-                low = mid + 1;
+                l = mid+1;
             }
-            else if (nums[mid] < target) {
-                low = mid + 1;
+            else if(nums[mid]>target){
+                h = mid-1;
             }
-            else {
-                high = mid - 1;
+            else{
+                l = mid+1;
             }
         }
-
         return {first, last};
     }
 };
